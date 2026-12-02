@@ -4,7 +4,13 @@ cd "$(dirname "$0")"
 APP="HA MenuBar.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
-swiftc -O -parse-as-library main.swift -o "$APP/Contents/MacOS/HAMenuBar"
+# Universal binary (Apple silicon + Intel) that runs on macOS 14 and later
+TMP=$(mktemp -d)
+for arch in arm64 x86_64; do
+  swiftc -O -parse-as-library -target $arch-apple-macos14.0 main.swift -o "$TMP/$arch"
+done
+lipo -create "$TMP/arm64" "$TMP/x86_64" -output "$APP/Contents/MacOS/HAMenuBar"
+rm -rf "$TMP"
 cat > "$APP/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
