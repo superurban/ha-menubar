@@ -86,6 +86,10 @@ build.sh         builds and signs "HA MenuBar.app"
 docs/images/     screenshots
 ```
 
+## 📄 License
+
+[MIT](LICENSE)
+
 ---
 
 <sub>HA MenuBar is an independent project and is not affiliated with or endorsed by Home Assistant or the Open Home Foundation.</sub>
